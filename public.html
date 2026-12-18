@@ -671,11 +671,11 @@ body{font-family:var(--fb);background:var(--ivory);color:var(--ink);font-size:13
 
     <!-- Mobile: just the button -->
     <div class="library-mobile" style="display:none;margin-top:1.5rem">
-      <a href="library.html" class="btn btn-dark">Read in the Observatory &rarr;</a>
+      <a href="https://libraryofmorenita-hub.github.io/the-library/library.html" class="btn btn-dark">Read in the Observatory &rarr;</a>
     </div>
 
     <div style="margin-top:2rem;text-align:center">
-      <a href="library.html" class="btn btn-dark reveal" style="display:inline-block">Enter the Observatory &rarr;</a>
+      <a href="https://libraryofmorenita-hub.github.io/the-library/library.html" class="btn btn-dark reveal" style="display:inline-block">Enter the Observatory &rarr;</a>
     </div>
   </div>
 </section>
@@ -936,7 +936,7 @@ body{font-family:var(--fb);background:var(--ivory);color:var(--ink);font-size:13
     <div class="footer-links">
       <a href="https://instagram.com/ameliavarabe" target="_blank" class="footer-link">Instagram</a>
       <a href="https://www.youtube.com/@ameliavarabe" target="_blank" class="footer-link">YouTube</a>
-      <a href="library.html" class="footer-link">The Observatory</a>
+      <a href="https://libraryofmorenita-hub.github.io/the-library/library.html" class="footer-link">The Observatory</a>
       <a href="https://libraryofmorenita-hub.github.io/amelia-arabe/" target="_blank" class="footer-link">Portfolio</a>
       <a href="mailto:laneealovemgmt@gmail.com" class="footer-link">Press</a>
       <a href="mailto:missameliava@gmail.com" class="footer-link">Contact</a>
@@ -1330,7 +1330,7 @@ function renderLibCard(p){
   var dateStr = p.date ? new Date(p.date+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) : '';
   var preview = (p.body||'').replace(/<[^>]*>/g,'').slice(0,120);
   if(preview.length===120) preview += '\u2026';
-  return '<a href="library.html" style="text-decoration:none;display:block;background:white;border:0.5px solid var(--bd);border-radius:6px;padding:1.4rem;transition:border-color .15s,transform .15s;cursor:pointer" ' +
+  return '<a href="https://libraryofmorenita-hub.github.io/the-library/library.html" style="text-decoration:none;display:block;background:white;border:0.5px solid var(--bd);border-radius:6px;padding:1.4rem;transition:border-color .15s,transform .15s;cursor:pointer" ' +
     'onmouseover="this.style.borderColor=\'var(--sil)\';this.style.transform=\'translateY(-2px)\'" ' +
     'onmouseout="this.style.borderColor=\'\';this.style.transform=\'\'">' +
     '<div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:'+catColor+';margin-bottom:.4rem">'+(p.tag||p.cat||'Essay')+'</div>' +
