@@ -739,6 +739,19 @@ var PASSWORDS=Object.assign({amelia:'',laneea:'',kathy:''},lsGet('chq-pw',{}));
 // Single username/password login that routes to the right role
 // Amelia and Laneea use their name as username + their password
 // Portal users (hmu, sponsor, contributor, trainer) use their portal profile username/password
+// First sign-in sets the password when none is saved yet (no passwords live in the code).
+function pwKey(role){return role==='finance'?'kathy':role;}
+function checkOrSetPw(key,password){
+  if(!PASSWORDS[key]){
+    if(password.length<4) return false;
+    PASSWORDS[key]=password;
+    var saved=lsGet('chq-pw',{}); saved[key]=password; lsSave('chq-pw',saved);
+    showToast('Password set for this browser \u2713');
+    return true;
+  }
+  return password===PASSWORDS[key];
+}
+
 function submitUnifiedLogin(){
   var username=(document.getElementById('login-username').value||'').trim().toLowerCase();
   var password=(document.getElementById('login-password').value||'').trim();
@@ -752,25 +765,25 @@ function submitUnifiedLogin(){
 
   // 1. Check Amelia
   if(username==='amelia'||username==='amelia arabe'||username==='ameliaarabe'){
-    if(password===PASSWORDS.amelia){ doLogin('amelia'); return; }
+    if(checkOrSetPw('amelia',password)){ doLogin('amelia'); return; }
     showLoginError(); return;
   }
 
   // 2. Check Laneea
-  if(username==='laneea'||username==='laneea love'||username==='laneeалove'){
-    if(password===PASSWORDS.laneea){ doLogin('laneea'); return; }
+  if(username==='laneea'||username==='laneea love'||username==='laneealove'){
+    if(checkOrSetPw('laneea',password)){ doLogin('laneea'); return; }
     showLoginError(); return;
   }
 
   // 3. Check Donovan (trainer — no portal profile, direct role)
   if(username==='donovan'||username==='trainer'){
-    if(PASSWORDS.trainer && password===PASSWORDS.trainer){ doLogin('trainer'); return; }
+    if(checkOrSetPw('trainer',password)){ doLogin('trainer'); return; }
     showLoginError(); return;
   }
 
   // 4. Check Kathy (finance)
   if(username==='kathy'||username==='finance'){
-    if(password===PASSWORDS.kathy){ doLogin('finance'); return; }
+    if(checkOrSetPw('kathy',password)){ doLogin('finance'); return; }
     showLoginError(); return;
   }
 
@@ -780,6 +793,10 @@ function submitUnifiedLogin(){
     var role=portalRoles[ri];
     var profile=findPortalProfileByUsername(role,username);
     if(profile){
+      if(!profile.password&&profile.active&&password.length>=4){
+        var all=getPortalProfiles(); var it=(all[role]||[]).find(function(x){return x.id===profile.id;});
+        if(it){it.password=password;savePortalProfiles(all);} profile.password=password;
+      }
       if(String(profile.password||'')===password){
         if(!profile.active){
           if(errEl) errEl.textContent='Your account is not active yet. Contact Amelia\'s team.';
@@ -4853,11 +4870,12 @@ function changePassword(){
       if(item){item.password=next;savePortalProfiles(profiles);}
     }
   } else {
-    ok=(PASSWORDS[S.role]===current);
+    var k=pwKey(S.role);
+    ok=(PASSWORDS[k]===current);
     if(ok){
-      PASSWORDS[S.role]=next;
+      PASSWORDS[k]=next;
       var saved=lsGet('chq-pw',{});
-      saved[S.role]=next;
+      saved[k]=next;
       lsSave('chq-pw',saved);
     }
   }
