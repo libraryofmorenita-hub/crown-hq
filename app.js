@@ -342,8 +342,8 @@ function getPageantContacts(){
     updated:'2026-03-28',
     people:[
       {id:'kristie',name:'Kristie Axmaker',role:'Contestant Manager',email:'info@misscaliforniausa.com',phone:'805-262-7973',note:'Miss California USA staff'},
-      {id:'dorian',name:'Dorian Qi',role:'Official Photographer',email:'dorianqiqd@gmail.com',phone:'',note:'@droianqdphoto'},
-      {id:'lisa',name:'Lisa G. Artistry',role:'Official Photographer',email:'lisagartistry@gmail.com',phone:'',note:'@lisagartistry'}
+      {id:'dorian',name:'Dorian Qi',role:'Official Photographer',email:'',phone:'',note:'@droianqdphoto'},
+      {id:'lisa',name:'Lisa G. Artistry',role:'Official Photographer',email:'',phone:'',note:'@lisagartistry'}
     ],
     links:{
       hotel:'https://www.hyatt.com/events/en-US/group-booking/CHAMP/G-CA26',
@@ -365,24 +365,24 @@ function getPageantContacts(){
 function getPortalProfiles(){
   var defaults={
     sponsor:[
-      {id:'paired-power',name:'Paired Power Team',company:'Paired Power',email:'partner@pairedpower.com',username:'pairedpower',password:'paired2026',status:'actual',active:true,sponsorId:1,notes:'Primary partner login'},
-      {id:'cleantech-sd',name:'Cleantech SD',company:'Cleantech San Diego',email:'partners@cleantechsandiego.org',username:'cleantechsd',password:'cleantech2026',status:'actual',active:true,sponsorId:4,notes:'Community partner login'},
-      {id:'econyl-prospect',name:'ECONYL Prospect',company:'ECONYL / Aquafil',email:'prospect@econyl.com',username:'econyl',password:'econyl2026',status:'possible',active:false,sponsorId:14,notes:'Prospect profile ready if they convert'},
-      {id:'keel-labs-prospect',name:'Keel Labs Prospect',company:'Keel Labs',email:'prospect@keel-labs.com',username:'keellabs',password:'keel2026',status:'possible',active:false,sponsorId:23,notes:'Engineer-to-engineer outreach target'}
+      {id:'paired-power',name:'Paired Power Team',company:'Paired Power',email:'',username:'pairedpower',password:'',status:'actual',active:true,sponsorId:1,notes:'Primary partner login'},
+      {id:'cleantech-sd',name:'Cleantech SD',company:'Cleantech San Diego',email:'',username:'cleantechsd',password:'',status:'actual',active:true,sponsorId:4,notes:'Community partner login'},
+      {id:'econyl-prospect',name:'ECONYL Prospect',company:'ECONYL / Aquafil',email:'',username:'econyl',password:'',status:'possible',active:false,sponsorId:14,notes:'Prospect profile ready if they convert'},
+      {id:'keel-labs-prospect',name:'Keel Labs Prospect',company:'Keel Labs',email:'',username:'keellabs',password:'',status:'possible',active:false,sponsorId:23,notes:'Engineer-to-engineer outreach target'}
     ],
     hmu:[
-      {id:'lisa-g-artistry',name:'Lisa G. Artistry',company:'Lisa G. Artistry',email:'lisagartistry@gmail.com',username:'lisag',password:'lisa2026',status:'active',active:true,specialty:'Pageant glam and polish',notes:'Official artistry profile'},
-      {id:'studio-hmu',name:'Studio HMU',company:'Studio HMU',email:'hmu@stardom.team',username:'beautyteam',password:'beauty2026',status:'active',active:true,specialty:'Shared team access',notes:'Default HMU team profile'},
-      {id:'trial-artist-1',name:'Trial Artist One',company:'Freelance Artist',email:'trialartist1@example.com',username:'trialartist1',password:'trial2026',status:'possible',active:false,specialty:'Interview day natural glam',notes:'Potential artist profile'},
-      {id:'trial-artist-2',name:'Trial Artist Two',company:'Freelance Artist',email:'trialartist2@example.com',username:'glowartist',password:'glow2026',status:'possible',active:false,specialty:'Swimsuit and stage glow',notes:'Potential artist profile'}
+      {id:'lisa-g-artistry',name:'Lisa G. Artistry',company:'Lisa G. Artistry',email:'',username:'lisag',password:'',status:'active',active:true,specialty:'Pageant glam and polish',notes:'Official artistry profile'},
+      {id:'studio-hmu',name:'Studio HMU',company:'Studio HMU',email:'',username:'beautyteam',password:'',status:'active',active:true,specialty:'Shared team access',notes:'Default HMU team profile'},
+      {id:'trial-artist-1',name:'Trial Artist One',company:'Freelance Artist',email:'trialartist1@example.com',username:'trialartist1',password:'',status:'possible',active:false,specialty:'Interview day natural glam',notes:'Potential artist profile'},
+      {id:'trial-artist-2',name:'Trial Artist Two',company:'Freelance Artist',email:'trialartist2@example.com',username:'glowartist',password:'',status:'possible',active:false,specialty:'Swimsuit and stage glow',notes:'Potential artist profile'}
     ],
     contributor:[
-      {id:'dorian-qi',name:'Dorian Qi',company:'Dorian QD Photo',email:'dorianqiqd@gmail.com',username:'dorianqi',password:'photo2026',status:'active',active:true,specialty:'Official headshots and stage photography',notes:'Photo drop portal for official stills',goals:[{text:'Upload official headshot selects',done:false},{text:'Send vertical stage images for portfolio',done:false}]},
-      {id:'media-team',name:'Media Team',company:'Contributor Team',email:'contributor@example.com',username:'contributor',password:'contrib2026',status:'active',active:true,specialty:'Photo and media uploads',notes:'Shared contributor access',goals:[{text:'Upload event photos',done:false}]}
+      {id:'dorian-qi',name:'Dorian Qi',company:'Dorian QD Photo',email:'',username:'dorianqi',password:'',status:'active',active:true,specialty:'Official headshots and stage photography',notes:'Photo drop portal for official stills',goals:[{text:'Upload official headshot selects',done:false},{text:'Send vertical stage images for portfolio',done:false}]},
+      {id:'media-team',name:'Media Team',company:'Contributor Team',email:'contributor@example.com',username:'contributor',password:'',status:'active',active:true,specialty:'Photo and media uploads',notes:'Shared contributor access',goals:[{text:'Upload event photos',done:false}]}
     ],
     // ── STARS — celestial community (formerly "fans") ─────────────
     star: [
-      {id:'morenita-star-community',name:'Morenita Stars',company:'Library of Morenita',email:'',username:'morenita',password:'fans2026',status:'active',active:true,notes:'Shared community access — change password from Team Admin',goals:[]}
+      {id:'morenita-star-community',name:'Morenita Stars',company:'Library of Morenita',email:'',username:'morenita',password:'',status:'active',active:true,notes:'Shared community access — change password from Team Admin',goals:[]}
     ]
   };
   var saved=lsGet('chq-portal-profiles',null)||{};
@@ -733,7 +733,7 @@ function seedLibrary(){
 // Hard-coded defaults merged with any saved overrides (chq-pw).
 // Portal users (hmu/sponsor/contributor) have passwords stored
 // inside their portal profile objects, not here.
-var PASSWORDS=Object.assign({amelia:'serph',laneea:'withlove',kathy:'finance2026'},lsGet('chq-pw',{}));
+var PASSWORDS=Object.assign({amelia:'',laneea:'',kathy:''},lsGet('chq-pw',{}));
 
 // ═══ UNIFIED LOGIN ═══════════════════════════════════════════
 // Single username/password login that routes to the right role
@@ -764,7 +764,7 @@ function submitUnifiedLogin(){
 
   // 3. Check Donovan (trainer — no portal profile, direct role)
   if(username==='donovan'||username==='trainer'){
-    if(password==='train2026'){ doLogin('trainer'); return; }
+    if(PASSWORDS.trainer && password===PASSWORDS.trainer){ doLogin('trainer'); return; }
     showLoginError(); return;
   }
 
@@ -3504,7 +3504,7 @@ function _renderRulesContent(){
   html+=section('Hair & Makeup Options',
     row('Official Team','Beauty by Lady Code — fee applies. Book at beautybyladycode.com for Fri/Sat/Sun package.')+
     row('Personal Artist','Must work in designated backstage area. Register artist in advance ($100/day/artist). No going back to rooms the hour before show time (Sat + Sun).')+
-    row('DIY','You may do your own hair and makeup. Hair/makeup seminar available pre-pageant via Lisa G. Artistry (lisagartistry@gmail.com).')
+    row('DIY','You may do your own hair and makeup. Hair/makeup seminar available pre-pageant via Lisa G. Artistry ().')
   );
 
   html+=section('Host Hotel — Grand Hyatt Indian Wells Resort & Villas',
